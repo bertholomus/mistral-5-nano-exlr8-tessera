@@ -1,0 +1,32 @@
+# title: Mistral 5 Nano k2
+# hardware: Mac Studio, 256 GB
+# min_tesserax: 0.8.20
+# tested: 2026-12-23 on an M5 Ultra with tesserax 0.8.20. 8 sessions ran for 40 minutes: 711 requests finished with no errors. In a second test with the KV memory at its full 4,194,304 tokens, at least 72% of memory (184 GiB) stayed free.
+name = "mistral-5-nano"
+
+[weights]
+hf = "kindlingai/mistral-5-nano-95b-exlr8@413fc8f7e2d50b6a7f0bf452a5687b2116e28690"
+
+[lower]
+compute = "bf16"
+
+[serve]
+task = "generate"
+served_model_name = "mistral-5-nano"
+manifest = "k2"
+weight_dtype = "mxfp8"
+head_dtype = "mxfp8"
+kv_dtype = "fp8"
+slots = 8
+kv_cache_tokens = 4194304
+max_model_len = 1048576
+mtp = "auto"
+reuse_prefix = true
+guided = true
+sampling_defaults = "model"
+
+[config."generation_config.json"]
+temperature = 1
+top_p = 0.95
+top_k = 20
+min_p = 0.1

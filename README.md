@@ -1,0 +1,46 @@
+# Mistral 5 Nano on a 256 GB Mac Studio
+
+Runs Mistral 5 Nano k2 with 4,194,304 tokens of FP8 KV shared by up to 8 sessions, up to 1M tokens of context per session, and MTP auto speculative decoding. Text only (no vision tower).
+
+## Run it
+
+You need a Mac Studio with 256 GB of memory, about 40 GB of free disk, and tesserax 0.8.20 or newer.
+
+The main [README](https://github.com/bertholomus/mistral-5-nano-exlr8-tessera#readme) has the one-line command. From a clone of this repo:
+
+```bash
+tesserax --recipe ./mac-studio-256gb serve
+```
+
+The first start downloads the weights. Add `--host 0.0.0.0 --port 8000` to reach the server from other machines.
+
+## Measured speed
+
+M5 Ultra, tesserax 0.8.20, 2026-12-23, low reasoning effort (`--effort low`). Measured after the 40-minute load test below.
+
+| Test | Result |
+|---|---|
+| One session, code | 157.6 tok/s |
+| One session, prose | 147.9 tok/s |
+| One session, structured output | 198.6 tok/s |
+| 2 / 4 / 8 sessions, total | 219.2 / 305.8 / 382.8 tok/s |
+| Reading an 8K / 32K / 128K prompt | 4,124 / 4,499 / 4,203 tok/s |
+
+The run passed count to 200 (3 of 3) and found the hidden fact in a 128K prompt.
+
+## Load tests
+
+**40 minutes of mixed work.** 8 sessions ran at once with short, 8K, 32K and 128K prompts (up to 159K tokens) and thinking off.
+
+- 711 requests finished with no errors, after reading 23.0 million prompt tokens. Our check flagged one reply for repeating itself.
+- The longest wait for an answer was a little over 2 minutes.
+- At least 78% of memory stayed free.
+
+**Full KV.** 8 sessions sent prompts of 664K to 685K tokens each until the server had set aside its full KV memory (4,194,304 tokens). Then mixed prompts ran for 10 more minutes.
+
+- 83 requests finished with no errors.
+- At least 72% of memory (about 184 GiB) stayed free.
+
+## Lookups in long lists
+
+The 40-minute test also asks the model to find one item in a long list of near-identical lines, with thinking off. It got 203 of 247 right, so about 1 in 6 answers was wrong. We did not record which list sizes the misses came from. If you need exact lookups, check the answers.
