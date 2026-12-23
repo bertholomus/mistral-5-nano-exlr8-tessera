@@ -1,0 +1,14 @@
+{
+ "name": "Mistral 5 Nano",
+ "sub": "95B mixture of experts, 7B active.",
+ "weights": [
+  {
+   "title": "EXLR8 k2",
+   "on": "Mac Studio",
+   "quantmark": "mistral5-nano-exlr8-k2"
+  }
+ ],
+ "weights_text": [
+  "**What the names mean.** [EXLR8](https://github.com/kindlingai/exlr8) is Kindling AI's weight format. It stores the experts, which are most of the model, in a few bits each. k2 means 2 bits per expert weight."
+ ]
+}
