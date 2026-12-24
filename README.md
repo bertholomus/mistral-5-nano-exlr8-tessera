@@ -54,7 +54,13 @@ curl http://localhost:8000/v1/chat/completions \
 ```
 
 <!-- quality:start -->
+## Answer quality
 
+### BusinessMark
+
+[![BusinessMark results](docs/businessmark.svg)](https://github.com/kindlingai/businessmark/blob/main/leaderboard/LEADERBOARD.md)
+
+[BusinessMark](https://github.com/kindlingai/businessmark) gives the model office jobs such as bookkeeping and booking calls. The strictest number is the first one: a job counts only when all 3 tries are right. The first row is our own run with this repo's recipe, with thinking on. The second is Kindling AI's run from the public leaderboard: the same model with 4-bit experts instead of 2-bit, on tesserax 0.8.17 with other sampling settings. The two passed 57 and 56 of 72 tries, so this test shows no loss from the smaller weights.
 <!-- quality:end -->
 
 <!-- weights:start -->
