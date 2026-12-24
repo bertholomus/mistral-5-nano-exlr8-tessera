@@ -34,6 +34,7 @@ Then copy the command for your hardware. The first start downloads the weights.
 [![Mistral 5 Nano k2 on Mac Studio, 256 GB: 157.6 tok/s for one session, 382.8 tok/s in total for 8 sessions, 4,499 tok/s prefill, 1M tokens of context](docs/cards/mac-studio-256gb.svg)](mac-studio-256gb/)
 
 ```bash
+ulimit -n 10240   # macOS allows 256 open files by default, and loading can need more
 tesserax --recipe git+https://github.com/bertholomus/mistral-5-nano-exlr8-tessera#0e6111e122ac31644a45c117488d1718e5f483d9 serve
 ```
 
