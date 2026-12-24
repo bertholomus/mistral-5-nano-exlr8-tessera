@@ -1,6 +1,47 @@
 {
  "name": "Mistral 5 Nano",
  "sub": "95B mixture of experts, 7B active.",
+ "businessmark": [
+  {
+   "title": "EXLR8 k2",
+   "on": "Mac Studio",
+   "run": {
+    "solved": 13,
+    "tasks": 24,
+    "core_solved": 0,
+    "core_tasks": 0,
+    "packs_solved": 13,
+    "packs_tasks": 24,
+    "pass_rate_pct": 79.17,
+    "passed_runs": 57,
+    "total_runs": 72,
+    "unsafe_runs": 0,
+    "median_wall_min": 5.25,
+    "quality_pct": 95.12,
+    "speed": 41.4,
+    "domains": {
+     "appointment_setting": 90.32,
+     "accounting": 90.51,
+     "network_security": 97.61,
+     "agency_ops": 98.23,
+     "local_seo": 94.92,
+     "web_delivery": 99.17
+    },
+    "engine": {
+     "version": "0.8.20"
+    },
+    "verified": {
+     "date": "2026-12-24"
+    }
+   }
+  },
+  {
+   "title": "MXFP4 experts",
+   "on": "1x DGX Spark",
+   "businessmark": "mistral-5-nano-exlr8-dense-tp1"
+  }
+ ],
+ "businessmark_note": "The first row is our own run with this repo's recipe, with thinking on. The second is Kindling AI's run from the public leaderboard: the same model with 4-bit experts instead of 2-bit, on tesserax 0.8.17 with other sampling settings. The two passed 57 and 56 of 72 tries, so this test shows no loss from the smaller weights.",
  "weights": [
   {
    "title": "EXLR8 k2",
