@@ -11,11 +11,11 @@ Tested settings for running Mistral 5 Nano with [Tessera](https://github.com/kin
 ## Measured speed
 
 <!-- speeds:start -->
-| Hardware | Recipe | 1 session | Many sessions | Prefill | Context | KV tokens |
+| Hardware | Recipe | 1<br>session | 8<br>sessions | Prefill,<br>32K | Context | KV tokens |
 |---|---|---|---|---|---|---|
-| Mac Studio, 256 GB | [Mistral 5 Nano k2](#mac-studio-256-gb-mistral-5-nano-k2) | **157.6** | **382.8** (8 sessions) | **4,499** (32K) | 1M | 4,194,304 fp8 |
+| Mac&nbsp;Studio, 256&nbsp;GB | [Mistral 5 Nano k2](#mac-studio-256-gb-mistral-5-nano-k2) | **157.6** | **382.8** | **4,499** | 1M | 4,194,304&nbsp;fp8 |
 
-Speeds are tok/s. One session writes code; many sessions are the total of all of them; prefill is reading a new prompt. How each one was measured is on its card.
+Speeds are tok/s. One session writes code. With more sessions, the number is the total of all of them. Prefill is reading a new prompt. How each one was measured is on its card.
 <!-- speeds:end -->
 
 ## Run a recipe
@@ -74,9 +74,17 @@ curl http://localhost:8000/v1/chat/completions \
 
 [![QuantMark fidelity against bits per weight](docs/weights.svg)](https://kindlingai.github.io/quantmark/models/mistral5-nano/)
 
-| Weights | Used on | Bits per weight | Loaded size | Overall | Code | Agent work | Long text | Reasoning | Prose |
-|---|---|---|---|---|---|---|---|---|---|
-| **EXLR8 k2** | Mac Studio | 2.68 | 30 GiB | **93.6%** | 96.2% | 85.3% | 94.5% | 97.8% | 94.2% |
+| Weights | EXLR8 k2 |
+| --- | --- |
+| Used on | Mac Studio |
+| Bits per weight | 2.68 |
+| Loaded size | 30 GiB |
+| **Fidelity** | **93.6%** |
+| in code | 96.2% |
+| in agent work | 85.3% |
+| in long text | 94.5% |
+| in reasoning | 97.8% |
+| in prose | 94.2% |
 
 [QuantMark](https://github.com/kindlingai/quantmark) compares each quantization with the original model, word by word. A fidelity of 100% means the same predictions. It scores the weight files in a reference engine, so it does not include the effect of a compressed KV cache.
 
