@@ -47,3 +47,14 @@ The run passed count to 200 (3 of 3) and found the hidden fact in a 128K prompt.
 ## Lookups in long lists
 
 The 40-minute test also asks the model to find one item in a long list of near-identical lines, with thinking off. It got 203 of 247 right, so about 1 in 6 answers was wrong. We did not record which list sizes the misses came from. If you need exact lookups, check the answers.
+
+## If it gets stuck thinking
+
+In long agent chats this model can repeat itself while it thinks, until it hits the reply limit. That stopped [RealMark](https://github.com/kindlingai/realmark) twice: once with thinking on, and once with `enable_thinking` set to false, which the model ignored. A thinking budget of 0 fixed it. Add both fields to your request:
+
+```json
+"chat_template_kwargs": {"enable_thinking": false},
+"thinking_budget": 0
+```
+
+RealMark then finished with a score of 2,633.7 and grade C+ (2026-12-24, tesserax 0.8.20). It was fast, but it got many words wrong when it had to change a long text word by word. One of the 48 replies still ran to the 8,192-token limit, so set `max_tokens` too.

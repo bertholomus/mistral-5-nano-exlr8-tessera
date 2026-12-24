@@ -1,6 +1,15 @@
 {
  "name": "Mistral 5 Nano",
  "sub": "95B mixture of experts, 7B active.",
+ "realmark": [
+  {
+   "title": "EXLR8 k2",
+   "hardware": "Mac Studio",
+   "score": 2633.7,
+   "grade": "C+",
+   "how": "Our run, 2026-12-24, tesserax 0.8.20. Thinking budget 0: without that limit, the model got stuck in a loop and the test stopped."
+  }
+ ],
  "businessmark": [
   {
    "title": "EXLR8 k2",
