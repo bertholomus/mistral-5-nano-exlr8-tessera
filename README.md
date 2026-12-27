@@ -13,7 +13,7 @@ Tested settings for running Mistral 5 Nano with [Tessera](https://github.com/kin
 <!-- speeds:start -->
 | Hardware | Recipe | 1<br>session | 8<br>sessions | Prefill,<br>32K | Context | KV tokens |
 |---|---|---|---|---|---|---|
-| Mac&nbsp;Studio, 256&nbsp;GB | [Mistral 5 Nano k2](#mac-studio-256-gb-mistral-5-nano-k2) | **157.6** | **382.8** | **4,499** | 1M | 4,194,304&nbsp;fp8 |
+| Mac&nbsp;Studio, 256&nbsp;GB | [Mistral 5 Nano k2](#mac-studio-256-gb-mistral-5-nano-k2) | **157.6** | **382.8** | **4,499** | 1M | 16,777,216&nbsp;bf16 |
 
 Speeds are tok/s. One session writes code. With more sessions, the number is the total of all of them. Prefill is reading a new prompt. How each one was measured is on its card.
 <!-- speeds:end -->
@@ -35,10 +35,10 @@ Then copy the command for your hardware. The first start downloads the weights.
 
 ```bash
 ulimit -n 10240   # macOS allows 256 open files by default, and loading can need more
-tesserax --recipe git+https://github.com/bertholomus/mistral-5-nano-exlr8-tessera#0e6111e122ac31644a45c117488d1718e5f483d9 serve
+tesserax --recipe git+https://github.com/bertholomus/mistral-5-nano-exlr8-tessera#3a9ece611977d33377a621aab2e5197c5b4516da serve
 ```
 
-Tested: 2026-12-23 on an M5 Ultra with tesserax 0.8.20. 8 sessions ran for 40 minutes: 711 requests finished with no errors. In a second test with the KV memory at its full 4,194,304 tokens, at least 72% of memory (184 GiB) stayed free.
+Tested: 2026-12-26 on an M5 Ultra with tesserax 0.8.25. 16 sessions at 16,777,216 BF16 KV passed 84 of 84 requests with no errors, 80% minimum free memory, and zero swap growth.
 
 **[Recipe and full results](mac-studio-256gb/)**
 <!-- recipes:end -->
