@@ -1,10 +1,10 @@
 # Mistral 5 Nano on a 256 GB Mac Studio
 
-Runs Mistral 5 Nano k2 with 4,194,304 tokens of FP8 KV shared by up to 8 sessions, up to 1M tokens of context per session, and MTP auto speculative decoding. Text only (no vision tower).
+Runs Mistral 5 Nano k2 with 16,777,216 tokens of BF16 KV shared by up to 16 sessions, up to 1M tokens of context per session, and MTP auto speculative decoding. Text only (no vision tower).
 
 ## Run it
 
-You need a Mac Studio with 256 GB of memory, about 40 GB of free disk, and tesserax 0.8.20 or newer.
+You need a Mac Studio with 256 GB of memory, about 40 GB of free disk, and tesserax 0.8.25 or newer.
 
 The main [README](https://github.com/bertholomus/mistral-5-nano-exlr8-tessera#readme) has the one-line command. From a clone of this repo:
 
@@ -33,7 +33,13 @@ The run passed count to 200 (3 of 3) and found the hidden fact in a 128K prompt.
 
 ## Load tests
 
-**40 minutes of mixed work.** 8 sessions ran at once with short, 8K, 32K and 128K prompts (up to 159K tokens) and thinking off.
+**16M BF16 KV upgrade (2026-12-26, tesserax 0.8.25).** Switched from 4,194,304 FP8 KV across 8 slots to 16,777,216 BF16 KV across 16 slots.
+
+- Single-session decode ran 16.1% faster than FP8 KV on the same binary (56.74 vs 48.87 tok/s in our paired check).
+- A 16-slot concurrent load test finished 84 of 84 requests with no errors, 80% minimum free memory, 47.0 GiB peak RSS, and zero swap growth.
+- Calibrated headroom stays 22.1 GiB under the 240 GiB Metal limit at full 16M BF16 KV allocation.
+
+**40 minutes of mixed work (tesserax 0.8.20).** 8 sessions ran at once with short, 8K, 32K and 128K prompts (up to 159K tokens) and thinking off.
 
 - 711 requests finished with no errors, after reading 23.0 million prompt tokens. Our check flagged one reply for repeating itself.
 - The longest wait for an answer was a little over 2 minutes.
